@@ -3,6 +3,11 @@
 **SkillSwap** is a modern, proximity-based mobile application designed to facilitate the exchange of skills and knowledge within local communities. Built with **React Native**, **Expo**, and **Firebase**, it provides a seamless platform for users to discover, connect, and barter their expertise without the need for monetary transactions.
 
 ---
+## ✨Video Introduction
+
+https://github.com/user-attachments/assets/78780ac4-5d39-4501-82e6-1f7434726691
+
+---
 
 ## ✨ Key Features
 
@@ -17,9 +22,9 @@
 
 ## 🛠 Tech Stack
 
--   **Frontend**: [React Native](https://reactnative.dev/) with [Expo](https://expo.dev/) (Managed Workflow)
+-   **Frontend**: [React Native](https://reactnative.dev/) with [Expo](https://expo.dev/)
 -   **Language**: [TypeScript](https://www.typescriptlang.org/)
--   **Styling**: [NativeWind](https://www.nativewind.dev/) (Utility-first CSS for React Native)
+-   **Styling**: [NativeWind](https://www.nativewind.dev/)
 -   **State Management**: [Zustand](https://github.com/pmndrs/zustand)
 -   **Backend & Infrastructure**:
     -   [Firebase Authentication](https://firebase.google.com/docs/auth)
