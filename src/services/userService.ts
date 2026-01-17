@@ -19,7 +19,8 @@ export const userService = {
             await setDoc(userRef, userData);
             return userData;
         } catch (error: any) {
-            throw new Error(error.message);
+            console.error('Error in createUser:', error);
+            throw new Error(`Failed to create user profile: ${error.message}`);
         }
     },
 
@@ -35,7 +36,11 @@ export const userService = {
                 return null;
             }
         } catch (error: any) {
-            throw new Error(error.message);
+            if (error.code === 'permission-denied') {
+                console.error(`Permission denied fetching user ${uid}. Check Firestore Security Rules.`);
+            }
+            console.error('Error in getUser:', error);
+            throw new Error(`Failed to fetch user profile: ${error.message}`);
         }
     },
 
@@ -45,7 +50,8 @@ export const userService = {
             const userRef = doc(db, 'users', uid);
             await updateDoc(userRef, data);
         } catch (error: any) {
-            throw new Error(error.message);
+            console.error('Error in updateUser:', error);
+            throw new Error(`Failed to update user profile: ${error.message}`);
         }
     },
 
@@ -53,7 +59,7 @@ export const userService = {
         try {
             const userRef = doc(db, 'users', userId);
             await updateDoc(userRef, { pushToken: token });
-        } catch (error) {
+        } catch (error: any) {
             console.error('Error updating push token:', error);
         }
     }

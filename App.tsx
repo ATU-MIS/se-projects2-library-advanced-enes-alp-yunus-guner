@@ -26,8 +26,10 @@ Notifications.setNotificationHandler({
 
 
 
-export default function App() {
-  // Initialize Auth Listener
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+const AppContent = () => {
+  // Initialize Auth Listener & Presence inside navigation context
   useAuthListener();
   usePresence();
 
@@ -68,8 +70,13 @@ export default function App() {
   useEffect(() => {
     console.log('[App] Theme changed to:', theme);
     setColorScheme(theme);
-    // NativeWindStyleSheet.setColorScheme(theme); // v4 handles this via css variables mostly
   }, [theme]);
+
+  return <RootNavigator />;
+};
+
+export default function App() {
+  const theme = useStore((state) => state.theme);
 
   // Derived Navigation Theme
   const MyDarkTheme = {
@@ -81,9 +88,11 @@ export default function App() {
   };
 
   return (
-    <NavigationContainer theme={theme === 'dark' ? MyDarkTheme : DefaultTheme}>
-      <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
-      <RootNavigator />
-    </NavigationContainer>
+    <SafeAreaProvider>
+      <NavigationContainer theme={theme === 'dark' ? MyDarkTheme : DefaultTheme}>
+        <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+        <AppContent />
+      </NavigationContainer>
+    </SafeAreaProvider>
   );
 }

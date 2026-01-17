@@ -5,14 +5,14 @@ import { getFirestore, Firestore } from 'firebase/firestore';
 import { getStorage, FirebaseStorage } from 'firebase/storage';
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 
-// Replace the values below with your specific Firebase project configuration
+// Use EXPO_PUBLIC_ environment variables in Expo SDK 49+
 const firebaseConfig = {
-    apiKey: "AIzaSyAaRY1duwp1VpI7NkRQSKH2pvlIeyu4rdw",
-    authDomain: "skillswap-a1e10.firebaseapp.com",
-    projectId: "skillswap-a1e10",
-    storageBucket: "skillswap-a1e10.firebasestorage.app",
-    messagingSenderId: "834468846496",
-    appId: "1:834468846496:web:6ae7c0e415d12e8d13a2c5",
+    apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+    authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+    storageBucket: process.env.EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
 let app: FirebaseApp;
